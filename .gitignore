@@ -44,3 +44,6 @@ next-env.d.ts
 api/**/bin/
 api/**/obj/
 api/**/logs/
+
+# publicação: fica só na máquina (traz dados do servidor)
+/deploy/

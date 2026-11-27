@@ -21,7 +21,6 @@ Funciona como PWA: abre no celular, pode ser instalado na tela inicial e funcion
 | `src/dados/` | Tabela de alimentos, usada pelo site e pela API |
 | `api/` | API do agente (ASP.NET Core, .NET 10) e seus testes |
 | `tests/` | Testes das regras do app |
-| `deploy/` | Arquivos e scripts de publicação |
 
 ## Rodar
 
@@ -54,3 +53,7 @@ A prova de ponta a ponta do agente (`api/tests/e2e/agente_e2e.py`) chama a Anthr
 Os valores nutricionais vêm da Tabela Brasileira de Composição de Alimentos (TACO, 4ª edição, NEPA/UNICAMP). `src/dados/complemento.json` traz alguns itens que a TACO não cobre, com valores médios de rótulo.
 
 Os cálculos são estimativas e não substituem a orientação de um nutricionista ou médico.
+
+## Licença
+
+[MIT](LICENSE). A tabela TACO pertence ao NEPA/UNICAMP e é distribuída aqui como dado de referência.
