@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #050a18;
+  --painel: #0c1830;
+  --campo: rgba(120, 190, 255, 0.08);
+  --borda: rgba(86, 190, 255, 0.38);
+  --brilho: #56c8ff;
+  /* Cor da série nos gráficos: validada no fundo escuro pelo validador da skill dataviz. */
+  --serie: #35a5e8;
+  --texto: #e8f2ff;
+  --suave: #93abcc;
+  --perigo: #ff6b7a;
+  --ouro: #ffcb5c;
+  --ok: #5ee6a0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-painel: var(--painel);
+  --color-campo: var(--campo);
+  --color-borda: var(--borda);
+  --color-brilho: var(--brilho);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-perigo: var(--perigo);
+  --color-ouro: var(--ouro);
+  --color-ok: var(--ok);
+  --font-titulo: var(--fonte-titulo), "Segoe UI", system-ui, sans-serif;
+  --animate-surgir: surgir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulsar: pulsar 2.4s ease-in-out infinite;
+  --animate-entrar: entrar 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-estourar: estourar 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-subir-aviso: subir-aviso 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+html {
+  background: var(--fundo);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(40, 110, 220, 0.22), transparent 60%);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Janela do Sistema: painel translúcido com borda luminosa. */
+.janela {
+  position: relative;
+  border: 1px solid var(--borda);
+  background: linear-gradient(180deg, rgba(18, 38, 78, 0.9), rgba(8, 17, 38, 0.94));
+  box-shadow:
+    0 0 22px rgba(86, 200, 255, 0.13),
+    inset 0 0 28px rgba(86, 200, 255, 0.05);
+}
+
+.janela::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brilho), transparent);
+  opacity: 0.8;
+}
+
+.janela::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--brilho), var(--brilho)) top left / 14px 2px,
+    linear-gradient(var(--brilho), var(--brilho)) top left / 2px 14px,
+    linear-gradient(var(--brilho), var(--brilho)) bottom right / 14px 2px,
+    linear-gradient(var(--brilho), var(--brilho)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+
+.janela-perigo {
+  --borda: rgba(255, 107, 122, 0.55);
+  --brilho: var(--perigo);
+  background: linear-gradient(180deg, rgba(70, 18, 30, 0.92), rgba(28, 8, 16, 0.95));
+  box-shadow: 0 0 26px rgba(255, 107, 122, 0.2);
+}
+
+.janela-ouro {
+  --borda: rgba(255, 203, 92, 0.6);
+  --brilho: var(--ouro);
+  box-shadow: 0 0 30px rgba(255, 203, 92, 0.22);
+}
+
+.titulo-sistema {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brilho);
+  text-shadow: 0 0 12px rgba(86, 200, 255, 0.55);
+}
+
+.numero {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+dialog.folha {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  overflow: visible;
+}
+
+dialog.folha[open] {
+  animation: subir 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+dialog.aviso {
+  margin: auto;
+  width: calc(100% - 2rem);
+  max-width: 24rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+}
+
+dialog.aviso[open] {
+  animation: surgir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+dialog::backdrop {
+  background: rgba(2, 6, 16, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Movimento: o Sistema está ligado ---------- */
+
+/* Grade de fundo que desce devagar, atrás de tudo. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -28px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(86, 190, 255, 0.045) 1px, transparent 1px) 0 0 / 100% 28px;
+  animation: grade 9s linear infinite;
+}
+
+/* Janelas da tela entram uma depois da outra. */
+.cascata > * {
+  animation: entrar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.cascata > *:nth-child(2) { animation-delay: 60ms; }
+.cascata > *:nth-child(3) { animation-delay: 120ms; }
+.cascata > *:nth-child(4) { animation-delay: 180ms; }
+.cascata > *:nth-child(5) { animation-delay: 240ms; }
+.cascata > *:nth-child(n + 6) { animation-delay: 300ms; }
+
+/* A linha de cima de cada janela é varrida por um reflexo de tempos em tempos. */
+.janela::before {
+  background: linear-gradient(90deg, transparent 0%, var(--brilho) 45%, #fff 50%, var(--brilho) 55%, transparent 100%) 0 0 / 300% 100%;
+  animation: varrer 7s ease-in-out infinite;
+}
+
+.barra-viva {
+  position: relative;
+  transform-origin: left;
+  animation: crescer 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.barra-brilhante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%) 0 0 / 250% 100%;
+  animation: reflexo 2.8s ease-in-out infinite;
+}
+
+.anel-vivo {
+  animation: desenhar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.linha-viva {
+  stroke-dasharray: 1;
+  animation: tracar 1s ease-out both;
+}
+
+.rank-vivo {
+  animation: pulso-ouro 2.6s ease-in-out infinite;
+}
+
+/* Aba ativa: ícone sobe e ganha um traço luminoso em cima. */
+.aba {
+  position: relative;
+}
+.aba svg {
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.25s;
+}
+.aba-ativa svg {
+  transform: translateY(-2px) scale(1.12);
+  filter: drop-shadow(0 0 6px var(--brilho));
+}
+.aba-ativa::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--brilho);
+  box-shadow: 0 0 10px var(--brilho);
+  animation: esticar 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Raios girando atrás do nível novo. */
+.raios {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 203, 92, 0.32) 0deg 8deg, transparent 8deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 45%, transparent 70%);
+  mask-image: radial-gradient(circle, transparent 30%, #000 45%, transparent 70%);
+  animation: girar 9s linear infinite;
+}
+
+.cursor-digitando {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--brilho);
+  animation: piscar 0.7s steps(1) infinite;
+}
+
+.pontos-digitando {
+  display: inline-flex;
+  gap: 4px;
+}
+.pontos-digitando span {
+  width: 6px;
+  height: 6px;
+  background: var(--brilho);
+  animation: quicar 1s ease-in-out infinite;
+}
+.pontos-digitando span:nth-child(2) { animation-delay: 0.15s; }
+.pontos-digitando span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes grade {
+  to { transform: translateY(28px); }
+}
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes varrer {
+  0%, 70% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+@keyframes crescer {
+  from { transform: scaleX(0); }
+}
+@keyframes reflexo {
+  0%, 40% { background-position: 120% 0; }
+  100% { background-position: -60% 0; }
+}
+@keyframes desenhar {
+  from { stroke-dashoffset: var(--de); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tracar {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulso-ouro {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 203, 92, 0.25); }
+  50% { box-shadow: 0 0 24px rgba(255, 203, 92, 0.55); }
+}
+@keyframes esticar {
+  from { transform: scaleX(0); }
+}
+@keyframes estourar {
+  0% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes subir-aviso {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+@keyframes quicar {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Quem pediu menos movimento ao aparelho recebe tudo parado. */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .janela::before,
+  .barra-brilhante::after,
+  .rank-vivo,
+  .raios {
+    animation: none !important;
+  }
+}

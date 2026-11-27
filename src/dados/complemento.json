@@ -1,0 +1,56 @@
+[
+  {
+    "id": "extra-leite-integral",
+    "nome": "Leite, de vaca, integral",
+    "categoria": "Complemento",
+    "kcal": 61,
+    "proteina": 3.2,
+    "carboidrato": 4.7,
+    "gordura": 3.3
+  },
+  {
+    "id": "extra-leite-desnatado",
+    "nome": "Leite, de vaca, desnatado",
+    "categoria": "Complemento",
+    "kcal": 35,
+    "proteina": 3.4,
+    "carboidrato": 5,
+    "gordura": 0.2
+  },
+  {
+    "id": "extra-whey",
+    "nome": "Whey protein, concentrado, pó",
+    "categoria": "Complemento",
+    "kcal": 400,
+    "proteina": 78,
+    "carboidrato": 8,
+    "gordura": 6
+  },
+  {
+    "id": "extra-pasta-amendoim",
+    "nome": "Pasta de amendoim, integral",
+    "categoria": "Complemento",
+    "kcal": 590,
+    "proteina": 25,
+    "carboidrato": 20,
+    "gordura": 50
+  },
+  {
+    "id": "extra-iogurte-grego",
+    "nome": "Iogurte, grego, natural",
+    "categoria": "Complemento",
+    "kcal": 100,
+    "proteina": 6,
+    "carboidrato": 5,
+    "gordura": 6
+  },
+  {
+    "id": "extra-tapioca",
+    "nome": "Tapioca, goma hidratada",
+    "categoria": "Complemento",
+    "kcal": 240,
+    "proteina": 0,
+    "carboidrato": 60,
+    "gordura": 0
+  }
+]

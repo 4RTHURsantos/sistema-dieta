@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.14.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+  </ItemGroup>
+
+  <!-- A tabela de alimentos é a mesma do app: uma fonte só, em src/dados na raiz. -->
+  <ItemGroup>
+    <Content Include="..\..\..\src\dados\taco.json" Link="Dados\taco.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\src\dados\complemento.json" Link="Dados\complemento.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

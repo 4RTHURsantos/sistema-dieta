@@ -1,0 +1,17 @@
+# Fica em /opt/sistema-dieta/compose.yml na VPS (srv1781423).
+# A porta só abre em 127.0.0.1: quem fala com a API é o nginx do host, em https://dieta.jingg.dev/api/.
+# Não há segredo aqui: a chave da Anthropic é de cada jogador e chega em cada chamada.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api/Dockerfile
+    image: sistema-dieta-api
+    container_name: sistema-dieta-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13830:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    volumes:
+      - ./logs:/app/logs

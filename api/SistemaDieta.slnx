@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SistemaDieta.Api/SistemaDieta.Api.csproj" />
+  <Project Path="tests/SistemaDieta.Testes/SistemaDieta.Testes.csproj" />
+</Solution>

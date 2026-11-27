@@ -1,0 +1,16 @@
+{
+  "name": "Sistema — Dieta",
+  "short_name": "Sistema",
+  "description": "Controle diário de kcal em formato de RPG.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050a18",
+  "theme_color": "#050a18",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-512-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
